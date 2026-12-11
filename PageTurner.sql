@@ -60,6 +60,40 @@ FROM orders
 GROUP BY status;
 -- Tier 3 — Combining Tables with JOIN
 -- 15) List each book title alongside its author's full name (first and last name).
---
+SELECT b.title, a.first_name, a.last_name 
+FROM books b
+INNER JOIN authors a ON b.author_id = a.author_id;
+-- 16) List each book title alongside its genre name.
+SELECT b.title, g.name
+FROM books b
+INNER JOIN genres g ON b.genre_id = g.genre_id;
+-- 17) Show every order's order id, order date, and the customer's full name.
+SELECT o.order_id, o.order_date, c.first_name customer_first_name, c.last_name customer_last_name
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.customer_id;
+-- 18) Show each order item's book title, quantity, and unit price.
+SELECT b.title, oi.quantity, oi.unit_price
+FROM order_items oi
+INNER JOIN books b ON oi.book_id = b.book_id;
+-- 19) List every author and how many books they have written. Authors with no books should
+-- still appear, showing a count of 0.
+SELECT a.author_id, a.first_name, a.last_name, COUNT(b.book_id) book_count
+FROM authors a
+RIGHT JOIN books b ON a.author_id = b.author_id
+GROUP BY a.author_id;
+-- 20) List every customer's full name and how many orders they have placed. Customers who
+-- have never ordered should still appear, showing 0.
+SELECT c.first_name, c.last_name, COUNT(o.order_id) order_count
+FROM customers AS c
+LEFT JOIN orders  o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id;
+-- 21) For each book that has at least one review, show its title and its average rating
+-- (rounded to 1 decimal place).
+SELECT b.title, ROUND(AVG(r.rating), 1) AS average_rating
+FROM books AS b
+INNER JOIN reviews AS r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title;
+
+
 
 
